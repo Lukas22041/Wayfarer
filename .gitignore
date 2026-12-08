@@ -1,0 +1,15 @@
+.gradle
+
+/.kotlin/
+/.idea/
+/jars/
+/build/
+
+/out/
+*.iml
+
+*.zip
+
+/docs/
+/AGENTS.md
+/REPLACEMENTS.md
