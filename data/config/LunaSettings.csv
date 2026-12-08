@@ -1,0 +1,11 @@
+fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
+,,,,,,,,
+wayfarer_mapHeader,Enhancements,Header,Enhancements,,,,,
+wayfarer_mapFilterNames,Show names for filter icons,Boolean,true,,"When enabled, Wayfarer adds filters that can display icons on the main map ui that are normally limited to the intel version of the map. If this config is active, it forces systems and constellations targeted by such an icon to always display their name on the map.",,,
+wayfarer_upscaledHyperspace,Upscaled hyperspace clouds,Boolean,true,,"When enabled, uses upscaled versions of the vanilla textures for hyperspace clouds. Those textures are close to the original ones but show fine details better on higher game resolutions.",,,
+,,,,,,,,
+wayfarer_procgenHeader,Procgen,Header,Procgen,,,,,
+wayfarer_waystarCount,Waystar count,Int,25,,The amount of waystars spawned per sector. It may spawn less than the maximum if there are not enough favoreable spots.,0,50,
+,,,,,,,,
+wayfarer_debugHeader,Debug,Header,Debug,,,,,
+wayfarer_debugRoutesFilter,Routes map filter,Boolean,false,,"Adds a ""Routes"" filter on the map. Mainly used for debugging purposes.",,,

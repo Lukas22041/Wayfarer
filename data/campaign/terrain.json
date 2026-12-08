@@ -1,0 +1,8 @@
+{
+	"hyperspace":{
+		"plugin":"wayfarer.terrain.WayfarerHyperspaceTerrainPlugin",
+	},
+	"wayfarer_waystar":{
+		"plugin":"wayfarer.entities.waystar.WaystarTerrainPlugin",
+	},
+}

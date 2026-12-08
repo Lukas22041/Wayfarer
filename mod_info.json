@@ -1,0 +1,29 @@
+{
+  "id": "wayfarer", #Mod ID, should be lowercase
+  "name": "Wayfarer", #Display Name
+  "author": "Lukas04", 
+  "utility": false,
+  "version": "0.1.0",
+  "description": "Adds more depth to traversing the sector",
+  "gameVersion": "0.98.5a-RC8",
+  "jars": [ "jars/Wayfarer.jar" ],
+  "modPlugin": "wayfarer.WayfarerModPlugin",
+  "dependencies": [
+    {
+      "id": "lw_lazylib",
+      "name": "LazyLib"
+    },
+    {
+      "id": "MagicLib",
+      "name": "MagicLib"
+    },
+	{
+      "id": "lunalib",
+      "name": "LunaLib"
+    },
+    {
+      "id": "patchlib",
+      "name": "! PatchLib !"
+    },
+  ],
+}

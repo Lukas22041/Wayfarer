@@ -1,0 +1,53 @@
+{
+	# 2x the vanilla sector area (164000 x 104000), each side scaled by ~sqrt(2).
+	# data/campaign/terrain/hyperspace_map.png is padded to match (1160 x 736 tiles at 200 units each).
+	"sectorWidth":232000,
+	"sectorHeight":147000,
+
+	# Raised for the clusters (~50% more markets) and the larger sector.
+	# Since patches make some of this content spawn around clusters, not increasing them would starve content
+	# around the core worlds.
+	"maxEconFleets":90, # vanilla 60
+	"minPersonBounties":14, # vanilla 9
+	"maxPersonBounties":18, # vanilla 12
+	"maxSystemBounties":7, # vanilla 4
+	"minPirateBases":3, # vanilla 2
+	"maxPirateBases":4, # vanilla 3
+	"minLPBases":3, # vanilla 2
+	"maxLPBases":4, # vanilla 3
+	"minGenericMissions":40, # vanilla 20
+	"maxGenericMissions":70, # vanilla 35
+
+	"plugins":{
+		"newGameSectorProcGen":"wayfarer.procgen.WayfarerSectorProcgen",
+		"wayfarer_CombatPlugin":"wayfarer.combat.WayfarerCombatPlugin",
+	},
+
+	"graphics":{
+		"wayfarer_map_filters":{
+			"important":"graphics/ui/map_filters/important.png",
+			"bounties":"graphics/ui/map_filters/bounties.png",
+			"gates":"graphics/ui/map_filters/gates.png",
+			"beacons":"graphics/ui/map_filters/beacons.png",
+			"colony_structures":"graphics/ui/map_filters/colony_structures.png",
+		},
+		"wayfarer_waystar":{
+			# Same file as the icon in custom_entities.json
+			"map_icon":"graphics/starscape/star4.png",
+			"map_halo":"graphics/fx/wayfarer_waystar_halo.png",
+			# Body textures, from Random Assortment of Things' photospheres and Primordial Waters whirlwind
+			"center":"graphics/fx/wayfarer_waystar_center.png",
+			"bands":"graphics/fx/wayfarer_waystar_bands.png",
+			"glow":"graphics/fx/wayfarer_waystar_glow.png",
+			"wormhole":"graphics/fx/wayfarer_waystar_wormhole.png",
+			# Vanilla's graphics/planets/aurorae.png, blurred along the ring for a calmer corona
+			"corona":"graphics/fx/wayfarer_waystar_corona.png",
+		},
+		"wayfarer_terrain":{
+			# Vanilla's deep_hyperspace2.png and deep_hyperspace_blue_glow.png upscaled to 1024 (Real-ESRGAN x4plus,
+			# scaled down to 2x, colour above a 2 px blur kept from the original). Used by WayfarerHyperspaceTerrainPlugin.
+			"deep_hyperspace":"graphics/terrain/wayfarer_deep_hyperspace.png",
+			"deep_hyperspace_glow":"graphics/terrain/wayfarer_deep_hyperspace_glow.png",
+		},
+	},
+}

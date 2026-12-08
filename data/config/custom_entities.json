@@ -1,0 +1,72 @@
+{
+	"wayfarer_waystar":{
+		"defaultName":"Waystar",
+		"nameInText":"waystar",
+		"shortName":"waystar",
+		"aOrAn":"a",
+		"isOrAre":"is",
+		"defaultRadius":200,
+		"detectionRange":0, # discovery is handled by WaystarEntityPlugin
+		"customDescriptionId":"wayfarer_waystar",
+		"icon":"graphics/starscape/star4.png",
+		"iconWidth":40,
+		"iconHeight":40,
+		"iconColor":[140,123,217,255], # 0.85 of [165,145,255]
+		"showInCampaign":true,
+		"showIconOnMap":true,
+		"showNameOnMap":false,
+		"scaleNameWithZoom":false,
+		"scaleIconWithZoom":true,
+		"renderCircleIndicator":false,
+		"layers":[TERRAIN_7A, ABOVE],
+		"pluginClass":"wayfarer.entities.waystar.WaystarEntityPlugin",
+	},
+	"wayfarer_cluster_label_left":{
+		"defaultName":"<cluster label>", # the cluster's name is passed to addCustomEntity()
+		"showInCampaign":false,
+		"showIconOnMap":false,
+		"showNameOnMap":true,
+		"nameFont":"graphics/fonts/insignia25LTaa.fnt",
+		"nameFontScale":6.5, # vanilla core_label 8, opabyss_label 6. The four cluster labels only differ in nameAngle
+		"nameAngle":10,
+		"nameColor":[105,115,125,255],
+		"nameShadowColor":[0,0,0,255],
+		"scaleNameWithZoom":true,
+	},
+	"wayfarer_cluster_label_slight_left":{
+		"defaultName":"<cluster label>", # the cluster's name is passed to addCustomEntity()
+		"showInCampaign":false,
+		"showIconOnMap":false,
+		"showNameOnMap":true,
+		"nameFont":"graphics/fonts/insignia25LTaa.fnt",
+		"nameFontScale":6.5,
+		"nameAngle":5,
+		"nameColor":[105,115,125,255],
+		"nameShadowColor":[0,0,0,255],
+		"scaleNameWithZoom":true,
+	},
+	"wayfarer_cluster_label_slight_right":{
+		"defaultName":"<cluster label>", # the cluster's name is passed to addCustomEntity()
+		"showInCampaign":false,
+		"showIconOnMap":false,
+		"showNameOnMap":true,
+		"nameFont":"graphics/fonts/insignia25LTaa.fnt",
+		"nameFontScale":6.5,
+		"nameAngle":-5,
+		"nameColor":[105,115,125,255],
+		"nameShadowColor":[0,0,0,255],
+		"scaleNameWithZoom":true,
+	},
+	"wayfarer_cluster_label_right":{
+		"defaultName":"<cluster label>", # the cluster's name is passed to addCustomEntity()
+		"showInCampaign":false,
+		"showIconOnMap":false,
+		"showNameOnMap":true,
+		"nameFont":"graphics/fonts/insignia25LTaa.fnt",
+		"nameFontScale":6.5,
+		"nameAngle":-10,
+		"nameColor":[105,115,125,255],
+		"nameShadowColor":[0,0,0,255],
+		"scaleNameWithZoom":true,
+	},
+}
