@@ -20,7 +20,11 @@ Wayfarer is a mod for Starsector that aims to improve and add upon multiple aspe
 - Added additional filters to the hyperspace map, like seeing all "Important" marked intel entries, or a filter for displaying the range of discovered cryosleepers.
 - Hyperspace clouds have received an upscaled texture, and gaps in hyperspace terrain are slightly easier to see on the map.
   - This can be disabled in the LunaLib settings.
-  
+- Changed how slipstream detection works
+  - Player slipstream detection is increased from 3LY to 5LY
+  - Colony Slipstream detection is increased by 50%.
+  - Installing a comm sniffer in to a comm relay now provides you with the slipstream data of colonies from that system, at 70% effectiveness.
+
   
 Additional content is planned for the future.
   

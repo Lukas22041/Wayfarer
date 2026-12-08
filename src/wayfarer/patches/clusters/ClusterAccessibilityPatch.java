@@ -21,7 +21,7 @@ import wayfarer.procgen.clusters.ClusterDistance;
 @Patch(target = @ClassMatch(typeName = "com.fs.starfarer.campaign.econ.reach.CommodityMarketData"))
 public class ClusterAccessibilityPatch {
 
-    public static final float CLUSTER_DISTANCE_OFFSET_LY = 10f;
+    public static final float CLUSTER_DISTANCE_OFFSET_LY = 8f;
 
     @After(target = @MethodMatch(methodName = "computeBaseAccessibility", parameterCount = 2))
     public static void afterComputeBaseAccessibility(AfterContext context) {

@@ -1,0 +1,14 @@
+{
+    "masterVersionFile":"https://raw.githubusercontent.com/Lukas22041/Wayfarer/refs/heads/master/Wayfarer.version",
+	"modVersion":
+    {
+        "major":0,
+        "minor":1,
+        "patch":1 # Can be a number, character or string (1, 2, a, b, "-RC2", etc)
+    },
+    "modName":"Wayfarer",
+
+	#Link towards a direct download, fetched from the online version file
+	"directDownloadURL":"https://github.com/Lukas22041/Wayfarer/releases/latest/download/Wayfarer.zip",
+	"changelogURL":"https://raw.githubusercontent.com/Lukas22041/Wayfarer/refs/heads/master/changelog.txt",
+}

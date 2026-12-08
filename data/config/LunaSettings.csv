@@ -7,5 +7,8 @@ wayfarer_upscaledHyperspace,Upscaled hyperspace clouds,Boolean,true,,"When enabl
 wayfarer_procgenHeader,Procgen,Header,Procgen,,,,,
 wayfarer_waystarCount,Waystar count,Int,25,,The amount of waystars spawned per sector. It may spawn less than the maximum if there are not enough favoreable spots.,0,50,
 ,,,,,,,,
+wayfarer_tweaksHeader,Tweaks,Header,Tweaks,,,,,
+wayfarer_colonyStructureRange,Cryosleeper and hypershunt range,Int,12,,"Modifies range of effect for cryosleepers and hypershunts. Wayfarer sets it to 12 by default, and vanillas default is 10.",5,30,
+,,,,,,,,
 wayfarer_debugHeader,Debug,Header,Debug,,,,,
 wayfarer_debugRoutesFilter,Routes map filter,Boolean,false,,"Adds a ""Routes"" filter on the map. Mainly used for debugging purposes.",,,

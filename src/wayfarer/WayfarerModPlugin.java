@@ -7,13 +7,12 @@ import java.util.List;
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.ModSpecAPI;
-import com.fs.starfarer.api.impl.campaign.econ.impl.Cryorevival;
-import com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo;
 
 import lunalib.lunaSettings.LunaSettings;
 import wayfarer.entities.waystar.WaystarSlipstreamBlocker;
 import wayfarer.entities.waystar.encounter.WaystarEncounters;
 import wayfarer.procgen.WaystarPlacement;
+import wayfarer.terrain.SlipstreamDetection;
 
 public class WayfarerModPlugin extends BaseModPlugin {
 
@@ -24,14 +23,10 @@ public class WayfarerModPlugin extends BaseModPlugin {
             "ProcGenConfigs"
     );
 
-    /** Cryosleeper and hypershunt range, raised for the larger sector (vanilla 10). */
-    public static final int COLONY_STRUCTURE_RANGE_LY = 12;
-
     @Override
     public void onApplicationLoad() {
         checkForIncompatibilities();
         LunaSettings.addSettingsListener(new WayfarerSettings());
-        applyColonyStructureRanges();
         WaystarEncounters.addCreators();
     }
 
@@ -45,13 +40,8 @@ public class WayfarerModPlugin extends BaseModPlugin {
     @Override
     public void onGameLoad(boolean newGame) {
         WaystarEncounters.addPointProvider();
-    }
-
-    protected void applyColonyStructureRanges() {
-        Cryorevival.MAX_BONUS_DIST_LY = COLONY_STRUCTURE_RANGE_LY;
-        ItemEffectsRepo.CORONAL_TAP_LIGHT_YEARS = COLONY_STRUCTURE_RANGE_LY;
-        // Built from CORONAL_TAP_LIGHT_YEARS once when the class loads
-        ItemEffectsRepo.CORONAL_TAP_RANGE = "coronal hypershunt within " + COLONY_STRUCTURE_RANGE_LY + " light-years";
+        WayfarerSettings.applyColonyStructureRangeToMemory();
+        SlipstreamDetection.register();
     }
 
     protected void checkForIncompatibilities() {

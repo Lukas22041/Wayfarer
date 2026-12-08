@@ -3,7 +3,9 @@ package wayfarer.patches;
 import java.awt.Color;
 
 import com.fs.starfarer.api.impl.campaign.intel.events.ht.HyperspaceTopographyEventIntel;
+import com.fs.starfarer.api.impl.campaign.intel.events.ht.HyperspaceTopographyEventIntel.Stage;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
+import com.fs.starfarer.api.util.Misc;
 
 import patchlib.api.context.MethodCallContext;
 import patchlib.api.match.ClassMatch;
@@ -11,10 +13,13 @@ import patchlib.api.match.MethodMatch;
 import patchlib.api.patch.Patch;
 import patchlib.api.patch.RedirectMethodCall;
 import wayfarer.entities.waystar.WaystarTerrainPlugin;
+import wayfarer.terrain.SlipstreamDetection;
 
 /**
- * Appends the higher waystar fuel efficiency and maneuverability to the Hyperfield Optimization stage's paragraph, in its description and
- * tooltip. Vanilla's stage branch in {@code addStageDesc} writes a single {@code addPara(String, float, Color, String...)}.
+ * Adds Wayfarer's additions to the stage texts in their description and tooltip: a paragraph about comm sniffer detection
+ * after Slipstream Detection's, and the higher waystar fuel efficiency and maneuverability appended to Hyperfield
+ * Optimization's. Vanilla's branches for both stages in {@code addStageDesc} write a single
+ * {@code addPara(String, float, Color, String...)}.
  */
 @Patch(target = @ClassMatch(subtype = HyperspaceTopographyEventIntel.class))
 public class HyperspaceTopographyPatch {
@@ -23,7 +28,15 @@ public class HyperspaceTopographyPatch {
             call = @MethodMatch(methodName = "addPara", parameterTypes = {String.class, float.class, Color.class, String[].class}),
             owner = @ClassMatch(subtype = TooltipMakerAPI.class))
     public static void redirectAddPara(MethodCallContext context) {
-        if (context.getArg(1) != HyperspaceTopographyEventIntel.Stage.HYPERFIELD_OPTIMIZATION) {
+        Object stage = context.getArg(1);
+        if (stage == Stage.SLIPSTREAM_DETECTION) {
+            context.setResult(context.call());
+            TooltipMakerAPI tooltip = (TooltipMakerAPI) context.getCallReceiver();
+            tooltip.addPara("%s installed in Comm Relays provide you the slipstream detection of colonies from within the starsystem, but at only %s of the effective range.",
+                    10f, Misc.getHighlightColor(), "Comm Sniffers", Math.round(SlipstreamDetection.COMM_SNIFFER_DETECTION_RANGE_MULT * 100f) + "%");
+            return;
+        }
+        if (stage != Stage.HYPERFIELD_OPTIMIZATION) {
             context.setResult(context.call());
             return;
         }

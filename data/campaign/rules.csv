@@ -1,12 +1,12 @@
 id,trigger,conditions,script,text,options,notes
 cryo_infoText,BeginSalvage,$customType == derelict_cryosleeper score:1000,"SetShortcut defaultLeave ESCAPE
 $usable = true
-SetTextHighlights 12","The long-haul cryosystems were built to last for centuries of interstellar travel so it's no surprise that most of the pod-support machinery reads as functional. While safe sleeper revival is beyond the capability of your fleet, a colony established within 12 light-years of this location could benefit from a huge influx in population if it built facilities to awaken long-haul sleepers.
+SetTextHighlights $global.wayfarer_colonyStructureRange","The long-haul cryosystems were built to last for centuries of interstellar travel so it's no surprise that most of the pod-support machinery reads as functional. While safe sleeper revival is beyond the capability of your fleet, a colony established within $global.wayfarer_colonyStructureRange light-years of this location could benefit from a huge influx in population if it built facilities to awaken long-haul sleepers.
 
 Your executive officer cautions that it's unknown whether having sleepers make up a large percentage of a colony's population would cause any physical or psychological issues down the line.",100:defaultLeave:Leave,
-cTap_printEffect,DialogOptionSelected,$option == cTap_continue,"SetTextHighlights 12 1 ""hypershunt tap""
+cTap_printEffect,DialogOptionSelected,$option == cTap_continue,"SetTextHighlights $global.wayfarer_colonyStructureRange 1 ""hypershunt tap""
 FireBest CTapCheckCanAfford
-FireBest CTapDisableRepairOptionIfNeeded","Your TriPad chimes in with a helpful analysis: if brought online, this structure allows a colony within 12 light-years to establish 1 additional industry, provided it has a hypershunt tap installed and can maintain a healthy supply of transplutonics.
+FireBest CTapDisableRepairOptionIfNeeded","Your TriPad chimes in with a helpful analysis: if brought online, this structure allows a colony within $global.wayfarer_colonyStructureRange light-years to establish 1 additional industry, provided it has a hypershunt tap installed and can maintain a healthy supply of transplutonics.
 
 Ancient schematics in the TriPad's memory indicate a particular cargo area dedicated to storing these ""taps"", but salvage crews report that it is empty.
 

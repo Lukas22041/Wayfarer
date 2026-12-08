@@ -18,6 +18,8 @@
 	"minGenericMissions":40, # vanilla 20
 	"maxGenericMissions":70, # vanilla 35
 
+	"maxCommSniffersBeforeChanceToLose":2, # vanilla 1
+
 	"plugins":{
 		"newGameSectorProcGen":"wayfarer.procgen.WayfarerSectorProcgen",
 		"wayfarer_CombatPlugin":"wayfarer.combat.WayfarerCombatPlugin",

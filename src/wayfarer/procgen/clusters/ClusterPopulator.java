@@ -35,6 +35,7 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.econ.MarketConditionAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Conditions;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
+import com.fs.starfarer.api.impl.campaign.ids.Planets;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.ids.Terrain;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithTriggers;
@@ -77,6 +78,9 @@ public class ClusterPopulator {
     public static final float HQ_MOON_MULT = 0.5f;
     public static final float HQ_SMALL_BODY_MULT = 0.3f;
     public static final float SMALL_BODY_RADIUS = 90f;
+    /** Wayfarer: planet types that never get a market, as none of these are inhabited in the core worlds. */
+    public static final Set<String> BLACKLISTED_PLANET_TYPES = new LinkedHashSet<String>(Arrays.asList(
+            Planets.PLANET_LAVA, Planets.PLANET_LAVA_MINOR));
 
     private static final Logger log = Global.getLogger(ClusterPopulator.class);
 
@@ -322,6 +326,7 @@ public class ClusterPopulator {
             if (planet.isStar()) continue;
             if (planet.getMarket() == null || !planet.getMarket().isPlanetConditionMarketOnly()) continue;
             if (planet.hasTag(Tags.NOT_RANDOM_MISSION_TARGET)) continue;
+            if (BLACKLISTED_PLANET_TYPES.contains(planet.getTypeId())) continue; // Wayfarer
 
             if (planet.isGasGiant()) {
                 // gas giants are of interest even though we won't populate them directly

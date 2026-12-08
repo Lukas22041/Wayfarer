@@ -1,0 +1,15 @@
+Version 0.1.1
+
+- Added version checker support
+- Fixed cluster systems getting accessibility debuffs due to distance from core.
+- Blacklisted volcanic planets as picks for cluster market picks.
+- The colony structure range can now be configured in the lunalib settings.
+- Player slipstream detection range increased from 3LY to 5LY.
+- Colony slipstream detection increased by 50%.
+- Comm sniffers now provide you the slipstream detection of markets in that system, at 70% effectiveness.
+  - Only active if you have the "Slipstream detection" event unlock from Hyperspace Topography.
+- Increased the max amount of undetectable comm sniffers from 1 to 2.
+
+Version 0.1.0
+
+- Initial release
