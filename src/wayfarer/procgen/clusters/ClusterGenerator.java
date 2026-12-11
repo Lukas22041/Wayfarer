@@ -32,8 +32,7 @@ import wayfarer.WayfarerUtils;
 
 /**
  * Clusters: small groups of populated systems out in the larger sector, generated from a copy of Nexerelin's random
- * sector code. {@link #generateSystems} runs before vanilla procgen places its constellations (so the existing
- * blotOut reserves space around the clusters), {@link #populate} after the themes.
+ * sector code.
  */
 public class ClusterGenerator {
 
@@ -119,7 +118,7 @@ public class ClusterGenerator {
 
     /**
      * Clears curved lanes through the hyperspace clouds: one from every cluster to the edge of the core worlds, and
-     * one between the two closest clusters, bowing away from the core. Run after vanilla's nebula carving.
+     * one between the two closest clusters, bowing away from the core.
      */
     public void carveLanes(NebulaEditor editor) {
         Vector2f core = ClusterPlacement.findCoreCenter();

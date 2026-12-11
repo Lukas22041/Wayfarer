@@ -20,4 +20,9 @@ public final class WayfarerUtils {
         memory.set(WayfarerSectorData.MEMORY_KEY, created);
         return created;
     }
+
+    /** The current sector's {@link WayfarerTransientSectorData}, empty again after every load. */
+    public static WayfarerTransientSectorData getTransientSectorData() {
+        return getSectorData().getTransientData();
+    }
 }

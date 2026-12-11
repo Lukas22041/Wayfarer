@@ -13,7 +13,6 @@ import wayfarer.terrain.WayfarerHyperspaceTerrainPlugin;
 public class WayfarerSettings implements LunaSettingsListener {
 
     public static final String MOD_ID = "wayfarer";
-    /** Read by the cryosleeper and hypershunt dialogs in rules.csv. */
     public static final String COLONY_STRUCTURE_RANGE_KEY = "$wayfarer_colonyStructureRange";
 
     public static boolean mapFilterNames;

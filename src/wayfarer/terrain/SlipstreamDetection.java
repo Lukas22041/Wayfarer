@@ -55,7 +55,7 @@ public class SlipstreamDetection implements EveryFrameScript, EconomyTickListene
     }
 
     /**
-     * Colonies in a system with a comm sniffer detect slipstreams for the player, see wayfarer.patches.slipstreams.
+     * Colonies in a system with a comm sniffer detect slipstreams for the player.
      * IntelDataAPI.getCommSnifferLocations() is no longer filled by vanilla, so this goes through the sniffer intel.
      */
     public static boolean hasCommSniffer(MarketAPI market) {

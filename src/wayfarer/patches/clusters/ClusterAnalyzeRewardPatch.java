@@ -17,7 +17,6 @@ import wayfarer.procgen.clusters.ClusterDistance;
 @Patch(target = @ClassMatch(subtype = AnalyzeEntityMissionIntel.class))
 public class ClusterAnalyzeRewardPatch {
 
-    /** Also used for survey missions. */
     public static final float CLUSTER_DISTANCE_MULT = 1f;
 
     // The one call in the constructor: Misc.getDistance(new Vector2f(), entity.getLocationInHyperspace())

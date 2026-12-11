@@ -16,7 +16,7 @@ import wayfarer.terrain.WayfarerHyperspaceTerrainPlugin;
 /**
  * The route manager spawns a route's fleet once the fleet's position on vanilla's straight line comes within range of
  * the player. Since {@link RouteSpawnPlacement} then moves the fleet onto the route, the range check uses the position on
- * the same shared route instead, for every route. Kept per route manager through PatchLib, so nothing of it is saved.
+ * the same shared route instead, for every route.
  */
 public class RouteSpawnCheck {
 

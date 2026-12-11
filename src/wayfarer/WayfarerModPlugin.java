@@ -34,6 +34,7 @@ public class WayfarerModPlugin extends BaseModPlugin {
     public void onNewGameAfterEconomyLoad() {
         // After the core lifecycle plugin's onNewGameAfterEconomyLoad, which tags untagged systems as THEME_CORE.
         WaystarPlacement.generate();
+        // Before the new game's time pass, which already forms streams.
         WaystarSlipstreamBlocker.register();
     }
 

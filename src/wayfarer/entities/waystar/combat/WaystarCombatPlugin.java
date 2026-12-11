@@ -13,10 +13,7 @@ import com.fs.starfarer.api.util.Misc;
 
 import wayfarer.entities.waystar.WaystarTerrainPlugin;
 
-/**
- * Shows the closest waystar in the background of battles fought near one, and of simulations started there. Added by
- * {@link wayfarer.combat.WayfarerCombatPlugin} at the start of every battle.
- */
+/** Shows the closest waystar in the background of battles fought near one, and of simulations started there. */
 public class WaystarCombatPlugin extends BaseEveryFrameCombatPlugin {
 
     /** How far from its center a waystar shows up in battles, as a multiple of its radius. */

@@ -13,8 +13,7 @@ import com.fs.starfarer.api.util.Misc;
 
 /**
  * BaseEPEncounterCreator's base and ruins proximity helpers, copied (0.98.5a-RC9) with a reach of 10 light-years, the
- * cryosleeper range. They hide vanilla's static helpers of the same name, so the copied creators call these
- * unchanged. Core proximity is vanilla's (15 light-years).
+ * cryosleeper range. They hide vanilla's static helpers of the same name. Core proximity is vanilla's (15 light-years).
  */
 public class WaystarBaseEPEncounterCreator extends BaseEPEncounterCreator {
 	// Wayfarer: 20000 units, 10 light-years (vanilla 16000)

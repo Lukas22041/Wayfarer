@@ -62,7 +62,6 @@ public final class RouteDebugRenderer {
             if (segment == null) continue;
             Vector2f[] ends = RouteSpawnCheck.getTransitLine(segment);
             if (ends == null) continue;
-            // The same shared route the spawn check and placement use.
             if (!grid.isLegRouteKnown(ends[0], ends[1]) && budget-- <= 0) continue;
             FleetRoute route = grid.getLegRoute(ends[0], ends[1]);
 

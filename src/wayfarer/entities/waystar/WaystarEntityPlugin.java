@@ -19,11 +19,7 @@ import com.fs.starfarer.api.impl.campaign.intel.events.ht.HyperspaceTopographyEv
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 
-/**
- * A waystar's visuals, discovery and sensor burst scan. The fuel efficiency and maneuverability effect is {@link WaystarTerrainPlugin}.
- *
- * The body is drawn by {@link WaystarBody}, the corona by {@link WaystarCorona}.
- */
+/** A waystar's visuals, discovery and sensor burst scan. */
 public class WaystarEntityPlugin extends BaseCustomEntityPlugin {
 
     public static final String SCANNED_KEY = "$wayfarer_waystarScanned";

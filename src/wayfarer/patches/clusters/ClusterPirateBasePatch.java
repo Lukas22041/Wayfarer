@@ -16,7 +16,6 @@ import wayfarer.procgen.clusters.ClusterDistance;
 @Patch(target = @ClassMatch(subtype = PirateBaseManager.class))
 public class ClusterPirateBasePatch {
 
-    /** Also used for Luddic Path bases. */
     public static final float CLUSTER_DISTANCE_MULT = 2.5f;
 
     // The one length() call in the method: system.getLocation().length()

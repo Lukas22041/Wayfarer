@@ -19,8 +19,6 @@ import wayfarer.terrain.WayfarerHyperspaceTerrainPlugin;
 /**
  * Hyperspace travel of one NPC fleet: follows a route that avoids clouds, and swings by waystars near it. Only steps in
  * while the fleet is just travelling; chasing, searching, fleeing and everything outside hyperspace stay vanilla.
- *
- * Kept per navigation module through PatchLib, so nothing of it is saved.
  */
 public class FleetNavigation {
 

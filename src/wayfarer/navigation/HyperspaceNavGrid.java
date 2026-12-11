@@ -69,8 +69,8 @@ public class HyperspaceNavGrid {
     private static final Object NO_ROUTE = new Object();
 
     /**
-     * Routes between fixed points, like the legs of the route manager's routes, so the spawn check, the spawn placement
-     * and the debug view all use the same one. Cleared when a refresh pass found changed clouds, or waystars change.
+     * Routes between fixed points, like the legs of the route manager's routes. Cleared when a refresh pass found changed
+     * clouds, or waystars change.
      */
     private final Map<LegKey, Object> legRoutes = new LinkedHashMap<LegKey, Object>(64, 0.75f, true) {
         @Override
@@ -126,7 +126,6 @@ public class HyperspaceNavGrid {
         cloudsChanged = false;
     }
 
-    /** Called once per frame of hyperspace. */
     public void advance(float amount) {
         plansLeft = PLANS_PER_FRAME;
         refreshProgress += amount * REFRESH_ROWS_PER_SECOND;

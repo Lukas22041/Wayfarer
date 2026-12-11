@@ -31,8 +31,7 @@ import com.fs.starfarer.api.util.Misc;
 /**
  * The gameplay side of waystars: one terrain per location covers the coronas of all its waystars. A corona charges the
  * hyperspace fuel efficiency and maneuverability (by the same amount) of every fleet in it, which then wear off with
- * distance traveled through hyperspace outside slipstreams. The visuals are drawn by {@link WaystarEntityPlugin}. No AI
- * flags, so fleets don't avoid it.
+ * distance traveled through hyperspace outside slipstreams. No AI flags, so fleets don't avoid it.
  *
  * While the efficiency is above 0, the player fleet counts as inside the terrain, so the bottom bar keeps showing it.
  *
@@ -59,7 +58,7 @@ public class WaystarTerrainPlugin extends BaseTerrain {
     public static final float CHARGE_PER_DAY = 0.2f;
     public static final float LOSS_PER_LIGHT_YEAR = 0.01f;
 
-    /** The waystar whose corona a fleet was last in, for the visuals. */
+    /** The waystar whose corona a fleet was last in. */
     private static class Charge {
         SectorEntityToken waystar;
         float siphonTimeLeft;
@@ -122,7 +121,7 @@ public class WaystarTerrainPlugin extends BaseTerrain {
         return waystars;
     }
 
-    /** Fleets that were in a corona just now, for the visuals. */
+    /** Fleets that were in a corona just now. */
     public Set<CampaignFleetAPI> getFleetsInCoronas() {
         return getCharges().keySet();
     }

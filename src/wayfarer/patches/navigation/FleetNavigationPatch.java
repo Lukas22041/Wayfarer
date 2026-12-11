@@ -13,6 +13,7 @@ import patchlib.api.patch.Before;
 import patchlib.api.patch.Patch;
 import patchlib.api.query.FieldQuery;
 import patchlib.api.spec.FieldQuerySpec;
+import wayfarer.WayfarerUtils;
 import wayfarer.navigation.FleetNavigation;
 
 /**
@@ -25,7 +26,6 @@ import wayfarer.navigation.FleetNavigation;
 @Patch(target = @ClassMatch(subtype = NavigationModulePlugin.class))
 public class FleetNavigationPatch {
 
-    private static final String DATA_KEY = "wayfarer_fleetNavigation";
     /** Vanilla's NavigationModule keeps it in its field "fleet". */
     private static final FieldQuerySpec FLEET = FieldQuery.create().subtype(CampaignFleetAPI.class).build();
 
@@ -38,11 +38,7 @@ public class FleetNavigationPatch {
         if (!(context.getSelf() instanceof NavigationModule) && !context.hasField(FLEET)) return;
         CampaignFleetAPI fleet = context.<CampaignFleetAPI>getField(FLEET).get();
         if (fleet == null) return;
-        FleetNavigation navigation = context.getData().get(DATA_KEY);
-        if (navigation == null) {
-            navigation = new FleetNavigation();
-            context.getData().put(DATA_KEY, navigation);
-        }
+        FleetNavigation navigation = WayfarerUtils.getTransientSectorData().getFleetNavigation(fleet);
         Vector2f steeringPoint = navigation.getSteeringPoint(fleet, destination);
         if (steeringPoint != null) context.setArg(0, steeringPoint);
     }

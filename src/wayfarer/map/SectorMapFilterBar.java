@@ -102,7 +102,7 @@ public class SectorMapFilterBar extends WayfarerElement {
         return icons;
     }
 
-    /** The bar of the core map whose {@code renderStuff} is running, or null. Set by SectorMapWidgetPatch. */
+    /** The bar of the core map whose {@code renderStuff} is running, or null. */
     public static SectorMapFilterBar getRendering() {
         return rendering.get();
     }

@@ -10,7 +10,6 @@ import com.fs.starfarer.api.impl.campaign.velfield.SlipstreamManager.CustomStrea
 /** Cuts new slipstreams around waystars, the way vanilla cuts them around jump points, so none run through one. */
 public class WaystarSlipstreamBlocker implements SlipstreamBlockerUpdater {
 
-    /** Registered once per save, before the new game's time pass, which already forms streams. */
     public static void register() {
         if (Global.getSector().getListenerManager().hasListenerOfClass(WaystarSlipstreamBlocker.class)) return;
         Global.getSector().getListenerManager().addListener(new WaystarSlipstreamBlocker());

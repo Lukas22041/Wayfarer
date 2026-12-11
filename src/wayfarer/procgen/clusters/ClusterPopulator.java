@@ -118,8 +118,7 @@ public class ClusterPopulator {
     }
 
     /**
-     * @param forcePirates Wayfarer: adds one pirate market if the normal rolls placed none (ClusterGenerator sets it
-     *                     when the clusters would otherwise end up with too few pirates).
+     * @param forcePirates Wayfarer: adds one pirate market if the normal rolls placed none.
      */
     public void populate(boolean forcePirates) {
         for (StarSystemAPI system : cluster.systems) {

@@ -25,7 +25,6 @@ public final class RouteSpawnPlacement {
     private RouteSpawnPlacement() {
     }
 
-    /** Called after vanilla's RouteLocationCalculator.setLocation(fleet, progress, from, to) placed the fleet. */
     public static void place(CampaignFleetAPI fleet, SectorEntityToken from, SectorEntityToken to) {
         if (fleet.isPlayerFleet()) return;
         LocationAPI location = fleet.getContainingLocation();
